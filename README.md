@@ -5,4 +5,37 @@ Atividade prática da disciplina de AEDs II com foco na análise de complexidade
 
 ## Aluno
 
-* Nome completo do aluno
+* Matheus Pretti de Oliva
+
+## Objetivo da atividade
+
+Implementar e comparar os algoritmos de ordenação:
+
+- Bubble Sort
+- Insertion Sort
+- Selection Sort
+
+Todos implementados de forma genérica com a interface `IOrdenador<T>`, registrando:
+
+- comparações
+- movimentações
+- tempo de ordenação (ms)
+
+## Arquivos principais
+
+- `src/App.java`
+- `src/IOrdenador.java`
+- `src/BubbleSort.java`
+- `src/InsertionSort.java`
+- `src/SelectionSort.java`
+
+## Execução
+
+Na raiz do projeto:
+
+1. `javac .\src\*.java`
+2. `java -cp .\src App`
+
+## Observação
+
+No `App`, é possível alterar os tamanhos de teste (`tamanhosTestePequeno`, `tamanhosTesteMedio`, `tamanhosTesteGrande`) para comparar o desempenho dos algoritmos no mesmo array.
