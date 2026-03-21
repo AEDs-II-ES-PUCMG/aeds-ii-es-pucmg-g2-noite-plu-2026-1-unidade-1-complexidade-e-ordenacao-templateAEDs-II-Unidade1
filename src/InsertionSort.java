@@ -60,3 +60,4 @@ public class InsertionSort<T extends Comparable<T>> implements IOrdenador<T> {
         return dadosOrdenados;
     }
 }
+
