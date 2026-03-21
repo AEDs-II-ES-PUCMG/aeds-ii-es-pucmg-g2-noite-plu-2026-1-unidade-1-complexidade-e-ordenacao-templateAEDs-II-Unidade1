@@ -36,6 +36,4 @@ Na raiz do projeto:
 1. `javac .\src\*.java`
 2. `java -cp .\src App`
 
-## Observação
 
-No `App`, é possível alterar os tamanhos de teste (`tamanhosTestePequeno`, `tamanhosTesteMedio`, `tamanhosTesteGrande`) para comparar o desempenho dos algoritmos no mesmo array.
