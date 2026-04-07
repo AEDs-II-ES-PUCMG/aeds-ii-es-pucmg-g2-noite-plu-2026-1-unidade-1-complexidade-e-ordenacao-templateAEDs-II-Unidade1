@@ -38,21 +38,40 @@ public class App {
 
 
     public static void main(String[] args) {
-        int tam = 20;
-        Integer[] vetor = gerarVetorObjetos(tam);
+        int[] tamanhos = tamanhosTestePequeno;
 
-        BubbleSort<Integer> bolha = new BubbleSort<>();
+        for (int tam : tamanhos) {
+            Integer[] vetorOriginal = gerarVetorObjetos(tam);
 
-        Integer[] vetorOrdenadoBolha = bolha.ordenar(vetor);
+            BubbleSort<Integer> bolha = new BubbleSort<>();
+            InsertionSort<Integer> insercao = new InsertionSort<>();
+            SelectionSort<Integer> selecao = new SelectionSort<>();
 
-        System.out.println("\nVetor ordenado método Bolha:");
-        System.out.println("Comparações: " + bolha.getComparacoes());
-        System.out.println("Movimentações: " + bolha.getMovimentacoes());
-        System.out.println("Tempo de ordenação (ms): " + bolha.getTempoOrdenacao());
+            Integer[] vetorOrdenadoBolha = bolha.ordenar(vetorOriginal);
+            Integer[] vetorOrdenadoInsercao = insercao.ordenar(vetorOriginal);
+            Integer[] vetorOrdenadoSelecao = selecao.ordenar(vetorOriginal);
 
-        /* TO DO
-        *Fazer a implementacao do restante do main para a ordenacao 
-        *  com os algoritmos InsertionSort e SelectionSort
-        */
+            System.out.println("\n========================================");
+            System.out.println("Tamanho do vetor: " + tam);
+            System.out.println("Vetor original: " + Arrays.toString(vetorOriginal));
+
+            System.out.println("\nBubbleSort:");
+            System.out.println("Vetor ordenado: " + Arrays.toString(vetorOrdenadoBolha));
+            System.out.println("Comparações: " + bolha.getComparacoes());
+            System.out.println("Movimentações: " + bolha.getMovimentacoes());
+            System.out.println("Tempo de ordenação (ms): " + bolha.getTempoOrdenacao());
+
+            System.out.println("\nInsertionSort:");
+            System.out.println("Vetor ordenado: " + Arrays.toString(vetorOrdenadoInsercao));
+            System.out.println("Comparações: " + insercao.getComparacoes());
+            System.out.println("Movimentações: " + insercao.getMovimentacoes());
+            System.out.println("Tempo de ordenação (ms): " + insercao.getTempoOrdenacao());
+
+            System.out.println("\nSelectionSort:");
+            System.out.println("Vetor ordenado: " + Arrays.toString(vetorOrdenadoSelecao));
+            System.out.println("Comparações: " + selecao.getComparacoes());
+            System.out.println("Movimentações: " + selecao.getMovimentacoes());
+            System.out.println("Tempo de ordenação (ms): " + selecao.getTempoOrdenacao());
+        }
     }
 }
