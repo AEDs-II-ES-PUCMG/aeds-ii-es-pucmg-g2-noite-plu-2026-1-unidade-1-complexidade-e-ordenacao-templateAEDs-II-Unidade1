@@ -1,5 +1,6 @@
-import java.util.Arrays;
 import java.util.Random;
+import java.util.Scanner;
+import java.util.function.Supplier;
 
 public class App {
     static final int[] tamanhosTesteGrande =  { 31_250_000, 62_500_000, 125_000_000, 250_000_000, 500_000_000 };
@@ -8,8 +9,8 @@ public class App {
     static Random aleatorio = new Random();
     static long operacoes;
     static double nanoToMilli = 1.0/1_000_000;
+    static Scanner teclado = new Scanner(System.in);
     
-
     /**
      * Gerador de vetores aleatórios de tamanho pré-definido. 
      * @param tamanho Tamanho do vetor a ser criado.
@@ -36,23 +37,75 @@ public class App {
         return vetor;
     }
 
+    static void menu() {
+        System.out.println("=== MÉTODOS DE ORDENAÇÃO ===\n");
+        System.out.println("Escolha um método de ordenação");
+        System.out.println("1. Bubble Sort");
+        System.out.println("2. Insertion Sort");
+        System.out.println("3. Selection Sort");
+        System.out.println("4. Merge Sort");
+        System.out.println("0. Sair");
+    }
+
+    static <T> void executarMetodoOrdenacao(IOrdenador<T> metodo) {
+            int tam = 20;
+            Integer[] vetor = gerarVetorObjetos(tam);
+    
+            IOrdenador<Integer> ordenador = metodo;
+    
+            ordenador.ordenar(vetor);
+    
+            System.out.println("\nVetor ordenado:");
+            for(Integer i : vetor) {
+                System.out.print(i + " ");
+            }
+            System.out.println("\nComparações: " + ordenador.getComparacoes());
+            System.out.println("Movimentações: " + ordenador.getMovimentacoes());
+            System.out.println("Tempo de ordenação (ms): " + ordenador.getTempoOrdenacao());
+    }
 
     public static void main(String[] args) {
+        menu();
+
+        int opcao = -1;
+        opcao = teclado.nextInt();
+
+        switch(opcao) {
+            case 0 : System.exit(0); break;
+            case 1 : executarMetodoOrdenacao(new BubbleSort<Integer>()); break;
+            case 2 : executarMetodoOrdenacao(new InsertionSort<Integer>()); break;
+            case 3 : executarMetodoOrdenacao(new SelectionSort<Integer>()); break;
+            case 4 : executarMetodoOrdenacao(new MergeSort<Integer>()); break;
+        }
+
         int tam = 20;
         Integer[] vetor = gerarVetorObjetos(tam);
 
         BubbleSort<Integer> bolha = new BubbleSort<>();
 
-        Integer[] vetorOrdenadoBolha = bolha.ordenar(vetor);
+        bolha.ordenar(vetor);
 
-        System.out.println("\nVetor ordenado método Bolha:");
+        System.out.println("\nVetor ordenado método Bolha:");   
         System.out.println("Comparações: " + bolha.getComparacoes());
         System.out.println("Movimentações: " + bolha.getMovimentacoes());
         System.out.println("Tempo de ordenação (ms): " + bolha.getTempoOrdenacao());
 
-        /* TO DO
-        *Fazer a implementacao do restante do main para a ordenacao 
-        *  com os algoritmos InsertionSort e SelectionSort
-        */
+        InsertionSort<Integer> insercao = new InsertionSort<>();
+
+        insercao.ordenar(vetor);
+
+        System.out.println("\nVetor ordenado método Inserção:");
+        System.out.println("Comparações: " + insercao.getComparacoes());
+        System.out.println("Movimentações: " + insercao.getMovimentacoes());
+        System.out.println("Tempo de ordenação (ms): " + insercao.getTempoOrdenacao());
+
+        SelectionSort<Integer> selecao = new SelectionSort<>();
+
+        selecao.ordenar(vetor);
+
+        System.out.println("\nVetor ordenado método Seleção:");
+        System.out.println("Comparações: " + selecao.getComparacoes());
+        System.out.println("Movimentações: " + selecao.getMovimentacoes());
+        System.out.println("Tempo de ordenação (ms): " + selecao.getTempoOrdenacao());
     }
 }
