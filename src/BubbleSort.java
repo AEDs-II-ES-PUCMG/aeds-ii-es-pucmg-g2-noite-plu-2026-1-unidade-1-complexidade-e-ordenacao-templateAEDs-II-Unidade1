@@ -1,60 +1,77 @@
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Comparator;
 
-public class BubbleSort<T extends Comparable<T>> implements IOrdenador<T>{
+public class BubbleSort<T extends Comparable<T>> implements IOrdenador<T> {
 
-    private int comparacoes;
-    private int movimentacoes;
-    private double tempoOrdenacao;
-    private double inicio;
+    private long comparacoes;
+    private long movimentacoes;
+    private LocalDateTime inicio;
+    private LocalDateTime termino;
 
-    private double nanoToMilli = 1.0/1_000_000;
-
-    @Override
-    public int getComparacoes() {
-        return comparacoes;
-    }
-
-    @Override
-    public int getMovimentacoes() {
-        return movimentacoes;
-    }
-
-    @Override
-    public double getTempoOrdenacao() {
-        return tempoOrdenacao;
-    }
-
-    private void iniciar(){
-        this.comparacoes = 0;
-        this.movimentacoes = 0;
-        this.inicio = System.nanoTime();
-    }
-
-    private void terminar(){
-        this.tempoOrdenacao = (System.nanoTime() - this.inicio) * nanoToMilli;
-    }
-
-    private void swap(int x, int y, T[] vetor) {
-        T temp = vetor[x];
-        vetor[x] = vetor[y];
-        vetor[y] = temp;
-        movimentacoes+=3;
+    public BubbleSort() {
+        comparacoes = 0;
+        movimentacoes = 0;
     }
 
     @Override
     public T[] ordenar(T[] dados) {
+        return ordenar(dados, T::compareTo);
+    }
+
+    @Override
+    public T[] ordenar(T[] dados, Comparator<T> comparador) {
+
+        comparacoes = 0;
+        movimentacoes = 0;
+
         T[] dadosOrdenados = Arrays.copyOf(dados, dados.length);
         int tamanho = dadosOrdenados.length;
-        iniciar();
-        for (int i = tamanho - 1; i > 0; i--) {
-            for (int j = 0; j < i; j++) {
+
+        inicio = LocalDateTime.now();
+
+        for (int posReferencia = tamanho - 1; posReferencia > 0; posReferencia--) {
+            boolean trocou = false;
+
+            for (int posicao = 0; posicao < posReferencia; posicao++) {
                 comparacoes++;
-                if ((dadosOrdenados[j].compareTo(dadosOrdenados[j+1]) > 0))
-                swap (j, j + 1, dadosOrdenados);
+
+                if (comparador.compare(dadosOrdenados[posicao], dadosOrdenados[posicao + 1]) > 0) {
+                    swap(posicao, posicao + 1, dadosOrdenados);
+                    trocou = true;
+                }
             }
-        }	
-        terminar();
+
+            if (!trocou) {
+                break; 
+            }
+        }
+
+        termino = LocalDateTime.now();
+
         return dadosOrdenados;
     }
 
+    private void swap(int i, int j, T[] vet) {
+        movimentacoes++;
+
+        T temp = vet[i];
+        vet[i] = vet[j];
+        vet[j] = temp;
+    }
+
+    @Override
+    public long getComparacoes() {
+        return comparacoes;
+    }
+
+    @Override
+    public long getMovimentacoes() {
+        return movimentacoes;
+    }
+
+    public double getTempoOrdenacao() {
+        return Duration.between(inicio, termino).toMillis();
+    }
 }
